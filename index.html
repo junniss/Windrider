@@ -976,8 +976,17 @@
         </div>
 
         <div class="pay-info-box">
-          <strong>입금 안내</strong><br />
-          아래 버튼을 누르면 주문서가 자동 복사됩니다. 입금 계좌 또는 송금 링크 안내에 따라 입금 후, 복사된 주문서를 판매자에게 보내주시면 확인 즉시 발송됩니다.
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:#4ade80;font-size:14px;">입금 계좌 안내</strong><br />
+              <span style="font-size:15.5px;font-weight:700;color:#ffffff;">토스뱅크 1000-0836-6715</span><br />
+              <span style="font-size:13px;color:#d1fae5;">예금주: 임지윤</span>
+            </div>
+            <button type="button" id="copy-acct-btn" onclick="copyAccount()" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(74,222,128,0.5);background:rgba(34,197,94,0.2);color:#4ade80;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">계좌 복사</button>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:#d1fae5;border-top:1px dashed rgba(74,222,128,0.25);padding-top:8px;">
+            위 계좌로 총 결제금액을 입금하신 뒤, 아래 버튼으로 주문서를 복사해 판매글 댓글·DM 또는 채팅으로 보내주시면 확인 즉시 발송됩니다.
+          </div>
         </div>
 
         <button type="button" class="order-submit-btn" onclick="submitOrder()">주문서 완성 및 복사하기</button>
@@ -1032,6 +1041,17 @@
     function changeQty(delta) {
       currentQty = Math.max(1, currentQty + delta);
       updateSummary();
+    }
+
+    function copyAccount() {
+      const acct = '1000-0836-6715';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(acct).then(() => {
+          const btn = document.getElementById('copy-acct-btn');
+          btn.textContent = '복사됨 ✓';
+          setTimeout(() => { btn.textContent = '계좌 복사'; }, 2000);
+        }).catch(() => {});
+      }
     }
 
     function submitOrder() {
