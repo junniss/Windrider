@@ -1009,8 +1009,8 @@
   <div class="sticky-buy-bar">
     <div class="sticky-buy-inner">
       <div class="sticky-price-info">
-        <small id="sticky-opt-name">1+1 세트 · 1개</small>
-        <strong id="sticky-total">총 13,000원</strong>
+        <small id="sticky-opt-name">1+1 세트 · 1개 (배송비 별도)</small>
+        <strong id="sticky-total">10,000원</strong>
       </div>
       <a class="sticky-buy-btn" href="#order-section">바로 주문하기</a>
     </div>
@@ -1032,8 +1032,8 @@
       document.getElementById('qty-val').textContent = currentQty;
       document.getElementById('item-total').textContent = fmt(itemTotal);
       document.getElementById('grand-total').textContent = fmt(grandTotal);
-      document.getElementById('sticky-opt-name').textContent = currentName.replace('WINDRIDER 바라클라바 ', '') + ' · ' + currentQty + '개';
-      document.getElementById('sticky-total').textContent = '총 ' + fmt(grandTotal);
+      document.getElementById('sticky-opt-name').textContent = currentName.replace('WINDRIDER 바라클라바 ', '') + ' · ' + currentQty + '개 (배송비 별도)';
+      document.getElementById('sticky-total').textContent = fmt(itemTotal);
     }
 
     function selectOpt(btn) {
