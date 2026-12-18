@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WINDRIDER 풀페이스 방풍 바라클라바 | 공식 판매</title>
+  <style>
+    :root {
+      --bg: #0c0e11;
+      --surface: #15191f;
+      --surface-light: #1e242c;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #22c55e;
+      --accent-bright: #4ade80;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--bg);
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* 상단 미리보기 바 */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 14, 17, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview-bar .brand-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .preview-bar .bar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+    }
+
+    .bar-btn.primary {
+      background: var(--accent);
+      color: #052e16;
+      border-color: transparent;
+    }
+
+    /* 1. 히어로 섹션 */
+    .hero {
+      position: relative;
+      padding: 44px 24px 36px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.16), transparent 60%), var(--bg);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--accent-bright);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+
+    .hero h1 {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(32px, 7.5vw, 48px);
+      line-height: 1.2;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-bright);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      word-break: keep-all;
+    }
+
+    .hero-img-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* 공통 섹션 */
+    section {
+      padding: 44px 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(24px, 5.5vw, 34px);
+      font-weight: 400;
+      line-height: 1.28;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .sec-head h2 em {
+      font-style: normal;
+      color: var(--accent-bright);
+    }
+
+    .sec-head p {
+      font-size: 15px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* 2. 포인트 체크리스트 */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .pain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .pain-card .num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .pain-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .pain-card p {
+      font-size: 14px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* 3. 활용 상황 */
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .scene-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .scene-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .scene-body {
+      padding: 20px 22px 22px;
+    }
+
+    .scene-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .scene-body h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .scene-body p {
+      font-size: 14.5px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* 4. 원단 & 봉제 디테일 */
+    .detail-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .detail-img-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    .feature-rows {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .feature-rows {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feat-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .feat-item strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--accent-bright);
+      margin-bottom: 4px;
+    }
+
+    .feat-item span {
+      font-size: 14px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* 5. 착용 핏 & 단독 컷 */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .fit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fit-box {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .fit-box .img-crop {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .fit-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fit-box img.crop-product {
+      transform: scale(1.16);
+      object-position: center center;
+    }
+
+    .fit-caption {
+      background: var(--surface);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 6. 리뷰 하이라이트 */
+    .review-box {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(21, 25, 31, 0.95));
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 16px;
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .review-quote {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .review-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 7. 제품 스펙 표 */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 14px 16px;
+      font-size: 14.5px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      width: 34%;
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .spec-table td {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .spec-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* 하단 액션 */
+    .cta-panel {
+      margin: 28px 22px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cta-panel p {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .cta-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .cta-btn.secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .cta-btn.primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    /* 주문 섹션 */
+    .order-section {
+      padding: 44px 22px 100px;
+      border-top: 1px solid var(--border);
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .opt-group-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .opt-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: var(--surface-light);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+
+    .opt-btn.active {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .opt-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .opt-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .opt-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin-top: 4px;
+    }
+
+    .opt-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      font-size: 16px;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .price-summary {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .price-line.total {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 2px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-line.total strong {
+      color: var(--accent-bright);
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-light);
+      color: var(--text);
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+
+    .form-input::placeholder {
+      color: #6b7280;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .pay-info-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px dashed rgba(74, 222, 128, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #d1fae5;
+      line-height: 1.55;
+    }
+
+    .order-submit-btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .order-result {
+      display: none;
+      background: var(--surface-light);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .order-result.show {
+      display: block;
+    }
+
+    .order-result pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .sticky-buy-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(12, 14, 17, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .sticky-buy-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-price-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sticky-price-info small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sticky-price-info strong {
+      font-size: 16px;
+      color: var(--accent-bright);
+    }
+
+    .sticky-buy-btn {
+      flex: 1;
+      max-width: 240px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="preview-bar">
+      <span class="brand-tag">WINDRIDER OFFICIAL</span>
+      <div class="bar-actions">
+        <a class="bar-btn primary" href="#order-section">바로 주문하기</a>
+      </div>
+    </div>
+
+    <!-- 1. 히어로 -->
+    <header class="hero">
+      <div class="hero-badge">바람·매연 완벽 차단 × 답답함 ZERO</div>
+      <h1>칼바람은 막고,<br /><span>숨은 가볍게 쉬세요.</span></h1>
+      <p class="hero-sub">
+        오토바이, 스키·보드, 골프까지.<br />
+        한 번 써본 분들이 다시 찾는 초경량 풀페이스 바라클라바
+      </p>
+      <div class="hero-img-box">
+        <img src="moto.jpg" alt="바이크 헬멧과 함께 착용한 WINDRIDER 바라클라바" />
+      </div>
+      <div class="pill-row">
+        <span class="pill">💨 바람·매연 차단</span>
+        <span class="pill">🌬️ 뛰어난 통기성</span>
+        <span class="pill">🪶 초경량 착용감</span>
+        <span class="pill">🧵 촘촘한 내구 봉제</span>
+      </div>
+    </header>
+
+    <!-- 2. 선택 이유 -->
+    <section>
+      <div class="sec-head">
+        <h2>3만원대 제품 쓰다가<br /><em>갈아타는 이유</em></h2>
+        <p>겉만 비슷한 저가형과는 원단 밀도와 숨쉬기 편한 구조가 다릅니다.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="num">POINT 01</div>
+          <h3>숨 막히지 않는 통기성</h3>
+          <p>찬 바람과 도로 위 매연은 막아주면서도 호흡 시 열기와 습기가 빠르게 빠져나가 답답함이 덜합니다.</p>
+        </div>
+        <div class="pain-card">
+          <div class="num">POINT 02</div>
+          <h3>헬멧·고글 아래 완벽한 밀착</h3>
+          <p>두껍지 않은 초경량 고신축 원단으로 헬멧이나 고글을 덧써도 배기거나 눌리지 않습니다.</p>
+        </div>
+        <div class="pain-card">
+          <div class="num">POINT 03</div>
+          <h3>쉽게 뜯어지지 않는 마감</h3>
+          <p>늘어남과 마찰이 잦은 눈가·밑단까지 촘촘하게 박음질해 여러 번 세탁해도 튼튼합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 상황별 착용 -->
+    <section>
+      <div class="sec-head">
+        <h2>모든 아웃도어를<br /><em>하나로</em></h2>
+        <p>계절과 종목을 가리지 않고 쾌적하게 착용하세요.</p>
+      </div>
+      <div class="scene-list">
+        <article class="scene-card">
+          <img src="moto.jpg" alt="바이크 라이딩 착용" />
+          <div class="scene-body">
+            <span class="scene-tag">BIKE &amp; SCOOTER</span>
+            <h3>바이크·전동킥보드 라이딩</h3>
+            <p>헬멧 내피 땀 오염 방지와 주행풍·매연 차단. 고속 주행 시에도 목과 볼 틈새로 들어오는 찬 바람을 막아줍니다.</p>
+          </div>
+        </article>
+
+        <article class="scene-card">
+          <img src="ski.jpg" alt="설원 스키 보드 착용" />
+          <div class="scene-body">
+            <span class="scene-tag">SKI &amp; SNOWBOARD</span>
+            <h3>스키·스노보드 설원 스포츠</h3>
+            <p>고글과 자연스럽게 이어지는 인체공학적 절개 라인. 눈밭의 강한 자외선과 칼바람으로부터 얼굴과 목을 보호합니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 디테일 -->
+    <section>
+      <div class="sec-head">
+        <h2>눈으로 확인하는<br /><em>원단과 봉제 퀄리티</em></h2>
+        <p>피부에 직접 닿는 제품이기에 원단부터 마감까지 까다롭게 골랐습니다.</p>
+      </div>
+      <div class="detail-img-wrap">
+        <img src="detail.jpg" alt="촘촘한 봉제와 높은 신축성 디테일" />
+      </div>
+      <div class="feature-rows">
+        <div class="feat-item">
+          <strong>뛰어난 통기성</strong>
+          <span>장시간 착용해도 습기 차지 않는 쾌적한 숨구멍 구조</span>
+        </div>
+        <div class="feat-item">
+          <strong>깃털 같은 초경량</strong>
+          <span>쓴 듯 안 쓴 듯 목과 귀에 부담이 없는 가벼운 무게</span>
+        </div>
+        <div class="feat-item">
+          <strong>4방 고신축 원단</strong>
+          <span>두상·얼굴형에 관계없이 부드럽게 감싸는 프리사이즈 핏</span>
+        </div>
+        <div class="feat-item">
+          <strong>촘촘한 이중 봉제</strong>
+          <span>당겨도 올이 풀리거나 실밥이 터지지 않는 견고한 마감</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 핏 & 단독 컷 -->
+    <section>
+      <div class="sec-head">
+        <h2>목까지 빈틈없이<br /><em>깔끔한 실루엣</em></h2>
+        <p>외투 지퍼 안으로 넉넉히 들어가는 기장감으로 바람 유입을 차단합니다.</p>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-box">
+          <div class="img-crop">
+            <img src="model.jpg" alt="모델 착용 핏" />
+          </div>
+          <div class="fit-caption">군더더기 없는 밀착 착용 핏</div>
+        </div>
+        <div class="fit-box">
+          <div class="img-crop">
+            <img class="crop-product" src="product.jpg" alt="블랙 바라클라바 단독 컷" />
+          </div>
+          <div class="fit-caption">단독 제품 컷 (블랙 / FREE)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 실제 반응 -->
+    <section>
+      <div class="review-box">
+        <p class="review-quote">
+          “3만원짜리보다 훨씬 좋다고<br />재재구매해 가신 분들도 많습니다”
+        </p>
+        <p class="review-sub">오토바이·스키·가을·겨울 골프 실착용자 추천</p>
+      </div>
+    </section>
+
+    <!-- 7. 제품 스펙 -->
+    <section>
+      <div class="sec-head">
+        <h2>제품 정보 및 안내</h2>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th>제품명</th>
+          <td>WINDRIDER 풀페이스 방풍 바라클라바</td>
+        </tr>
+        <tr>
+          <th>컬러 / 사이즈</th>
+          <td>블랙 / FREE (남녀공용 고신축)</td>
+        </tr>
+        <tr>
+          <th>주요 용도</th>
+          <td>오토바이, 스키·보드, 골프, 자전거, 러닝</td>
+        </tr>
+        <tr>
+          <th>세탁 방법</th>
+          <td>미온수 중성세제 단독 손세탁 권장 (건조기 사용 자제)</td>
+        </tr>
+        <tr>
+          <th>판매가</th>
+          <td>1개 6,000원 · 1+1 세트 10,000원</td>
+        </tr>
+        <tr>
+          <th>배송비</th>
+          <td>3,000원 (택배 발송)</td>
+        </tr>
+      </table>
+      <p class="spec-note">* 블랙 단일 컬러 · 남녀공용 프리사이즈입니다.</p>
+    </section>
+
+    <!-- 8. 바로 주문하기 -->
+    <section id="order-section" class="order-section">
+      <div class="sec-head">
+        <h2>주문서 작성</h2>
+        <p>옵션과 배송지를 입력하면 바로 주문서가 완성됩니다.</p>
+      </div>
+
+      <div class="order-card">
+        <div>
+          <span class="opt-group-label">1. 상품 옵션 선택</span>
+          <div class="opt-list">
+            <button type="button" class="opt-btn" data-opt="single" data-price="6000" data-name="WINDRIDER 바라클라바 1개" onclick="selectOpt(this)">
+              <div class="opt-title">1개 단품</div>
+              <div class="opt-price">6,000원</div>
+              <div class="opt-sub">가볍게 1개 체험</div>
+            </button>
+            <button type="button" class="opt-btn active" data-opt="double" data-price="10000" data-name="WINDRIDER 바라클라바 1+1 세트" onclick="selectOpt(this)">
+              <div class="opt-title">1+1 세트 <span class="opt-badge">인기</span></div>
+              <div class="opt-price">10,000원</div>
+              <div class="opt-sub">개당 5,000원 · 2,000원 할인</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <span style="font-size:14.5px;font-weight:600;">수량</span>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+            <span id="qty-val" class="qty-val">1</span>
+            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="price-summary">
+          <div class="price-line">
+            <span>상품 금액</span>
+            <span id="item-total">10,000원</span>
+          </div>
+          <div class="price-line">
+            <span>배송비 (택배)</span>
+            <span>3,000원</span>
+          </div>
+          <div class="price-line total">
+            <span>총 결제 금액</span>
+            <strong id="grand-total">13,000원</strong>
+          </div>
+        </div>
+
+        <div class="form-fields">
+          <span class="opt-group-label" style="margin-bottom:2px;">2. 배송 정보 입력</span>
+          <input id="buyer-name" class="form-input" type="text" placeholder="받는 분 성함" />
+          <input id="buyer-phone" class="form-input" type="tel" placeholder="연락처 (예: 010-1234-5678)" />
+          <input id="buyer-addr" class="form-input" type="text" placeholder="배송지 주소 (도로명 + 동/호수)" />
+          <input id="buyer-memo" class="form-input" type="text" placeholder="배송 요청사항 (선택)" />
+        </div>
+
+        <div class="pay-info-box">
+          <strong>입금 안내</strong><br />
+          아래 버튼을 누르면 주문서가 자동 복사됩니다. 입금 계좌 또는 송금 링크 안내에 따라 입금 후, 복사된 주문서를 판매자에게 보내주시면 확인 즉시 발송됩니다.
+        </div>
+
+        <button type="button" class="order-submit-btn" onclick="submitOrder()">주문서 완성 및 복사하기</button>
+
+        <div id="order-result" class="order-result">
+          <strong style="color:var(--accent-bright);">주문서가 복사되었습니다!</strong>
+          <p style="margin-top:4px;color:var(--muted);">아래 주문 내용을 판매글 댓글·DM 또는 채팅으로 보내주세요.</p>
+          <pre id="order-preview"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-buy-bar">
+    <div class="sticky-buy-inner">
+      <div class="sticky-price-info">
+        <small id="sticky-opt-name">1+1 세트 · 1개</small>
+        <strong id="sticky-total">총 13,000원</strong>
+      </div>
+      <a class="sticky-buy-btn" href="#order-section">바로 주문하기</a>
+    </div>
+  </div>
+
+  <script>
+    let currentPrice = 10000;
+    let currentName = 'WINDRIDER 바라클라바 1+1 세트';
+    let currentQty = 1;
+    const SHIPPING = 3000;
+
+    function fmt(n) {
+      return n.toLocaleString('ko-KR') + '원';
+    }
+
+    function updateSummary() {
+      const itemTotal = currentPrice * currentQty;
+      const grandTotal = itemTotal + SHIPPING;
+      document.getElementById('qty-val').textContent = currentQty;
+      document.getElementById('item-total').textContent = fmt(itemTotal);
+      document.getElementById('grand-total').textContent = fmt(grandTotal);
+      document.getElementById('sticky-opt-name').textContent = currentName.replace('WINDRIDER 바라클라바 ', '') + ' · ' + currentQty + '개';
+      document.getElementById('sticky-total').textContent = '총 ' + fmt(grandTotal);
+    }
+
+    function selectOpt(btn) {
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentPrice = parseInt(btn.dataset.price, 10);
+      currentName = btn.dataset.name;
+      updateSummary();
+    }
+
+    function changeQty(delta) {
+      currentQty = Math.max(1, currentQty + delta);
+      updateSummary();
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('buyer-name').value.trim();
+      const phone = document.getElementById('buyer-phone').value.trim();
+      const addr = document.getElementById('buyer-addr').value.trim();
+      const memo = document.getElementById('buyer-memo').value.trim();
+
+      if (!name || !phone || !addr) {
+        alert('성함, 연락처, 배송지 주소를 모두 입력해 주세요.');
+        return;
+      }
+
+      const itemTotal = currentPrice * currentQty;
+      const grandTotal = itemTotal + SHIPPING;
+      const text = [
+        '[WINDRIDER 바라클라바 주문서]',
+        '- 상품: ' + currentName + ' x ' + currentQty,
+        '- 총 결제금액: ' + fmt(grandTotal) + ' (배송비 3,000원 포함)',
+        '- 성함: ' + name,
+        '- 연락처: ' + phone,
+        '- 주소: ' + addr,
+        memo ? '- 요청사항: ' + memo : ''
+      ].filter(Boolean).join('
+');
+
+      document.getElementById('order-preview').textContent = text;
+      document.getElementById('order-result').classList.add('show');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>
